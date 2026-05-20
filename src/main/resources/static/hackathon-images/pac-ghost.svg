@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32px" height="32px" viewBox="0 0 32 32" version="1.1">
+<g id="surface1">
+<rect x="0" y="0" width="32" height="32" style="fill:rgb(100%,100%,100%);fill-opacity:0.01;stroke:none;"/>
+<path style="fill-rule:nonzero;fill:rgb(18.431373%,53.333336%,100%);fill-opacity:1;stroke-width:4;stroke-linecap:butt;stroke-linejoin:round;stroke:rgb(0%,0%,0%);stroke-opacity:1;stroke-miterlimit:4;" d="M 7.998047 43.998047 L 12 40.001953 L 16.001953 43.998047 L 19.998047 37.998047 L 24 43.998047 L 28.001953 37.998047 L 31.998047 43.998047 L 36 40.001953 L 40.001953 43.998047 L 40.001953 19.998047 C 40.001953 11.162109 32.835938 4.001953 24 4.001953 C 15.164062 4.001953 7.998047 11.162109 7.998047 19.998047 Z M 7.998047 43.998047 " transform="matrix(0.666667,0,0,0.666667,0,0)"/>
+<path style="fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(100%,100%,100%);stroke-opacity:1;stroke-miterlimit:4;" d="M 19.001953 19.998047 L 21 19.998047 " transform="matrix(0.666667,0,0,0.666667,0,0)"/>
+<path style="fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke:rgb(100%,100%,100%);stroke-opacity:1;stroke-miterlimit:4;" d="M 31.001953 19.998047 L 33 19.998047 " transform="matrix(0.666667,0,0,0.666667,0,0)"/>
+</g>
+</svg>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" contents="width=device-width, initial-scale=1.0">
+      <title>Ghost Detector Challenge 5</title>
+      <link rel="stylesheet" href="astro-web-components/astro-web-components.css"/>
+      <link rel="stylesheet" href="css/ChallengeFive.css"/>      
+      <link rel="icon" type="image/png" href="/hackathon-images/pac-ghost.svg"/>
+      <script type="module" src="/astro-web-components/astro-web-components.esm.js"></script>
+      <script src="/js/ChallengeFive.js"></script>
+   </head>
+   <body>
+      <div style="display: flex; justify-content: center;">
+         <rux-global-status-bar app-domain="NG" app-name="Ghost Detector Hackathon" app-state="Release" app-state-color="tag2" app-version="2.5.0">
+            <div class="button-group">
+               <a href="/challenge1.html" style="text-decoration: none;">
+                  <rux-button>Challenge One</rux-button>
+               </a>
+               <a href="/challenge2.html" style="text-decoration: none;">
+                  <rux-button>Challenge Two</rux-button>
+               </a>
+               <a href="/challenge3.html" style="text-decoration: none;">
+                  <rux-button>Challenge Three</rux-button>
+               </a>
+               <a href="/challenge4.html" style="text-decoration: none;">
+                  <rux-button>Challenge Four</rux-button>
+               </a>
+               <a href="/challenge5.html" style="text-decoration: none;">
+                  <rux-button secondary="">Challenge Five</rux-button>
+               </a>               
+            </div>
+            <a href="/index.html" style="text-decoration: none;" slot="right-side">
+               <rux-button icon="home">Home</rux-button>
+            </a>
+         </rux-global-status-bar>
+      </div>
+      <div style="display: flex; flex-flow: column;">
+         <rux-tabs id="tab-set-id-1" style="justify-content: center;">
+             <rux-tab id="tab-id-1" selected="">Prompt</rux-tab>
+             <rux-tab id="tab-id-2">Players</rux-tab>
+         </rux-tabs>
+         <rux-tab-panels aria-labelledby="tab-set-id-1">
+            <rux-tab-panel aria-labelledby="tab-id-1">
+               <rux-container>
+                  <div slot="header">Challenge Five: Executing Live Ghost Detection</div>
+                  <div style="display: flex; gap: 20px;">
+                     <div style="flex: 1;">
+                        <div>
+                           The purpose of this challenge is to tie together the concepts and message sequences from the prior challeges in a way that showcases UCI's ability to execute a capability in a "live" environment.
+                           Until now, players have responed to commands via canned information, however this exercise requires participants to "actively search" for the ghost assigned to them.
+                        </div>
+                        <br/>                        
+                        <div class="rux-heading-3">Acceptance Criteria:</div>
+                        <ul>
+                           <li>Challenge 4 successfully completed with messaging sequence maintained</li>
+                           <li>A player's GhostDetectorActivityMT contains the correct coordinates of the last whereabouts of the ghost assigned to thier system</li>
+                        </ul>
+                        <br/>
+                        <div class="rux-heading-3">Instructions</div>
+                        <ul>
+                        <li>
+                           The monitor will publish 10 unique Ghost messages on a 30 second interval. The 30 second interval is used to simulate Ghost movement, as the ONLY fields
+                           changing in the messages are the NEW location of the ghost and timestamp of when it was published
+                        </li>
+                        <li>
+                           Players will need to subscribe to the GhostMT message on topic Ghost, and create a way to manage the Ghost message "updates" as they come in
+                        </li>
+                        <li>
+                           Players must extract the X Y coordinates of the ghost they are assigned via the GhostDetectorSettingsCommand, and embed them in the 
+                           GhostDetectorActivity message they send as part of the Direct C2 in challenge Four. <b>Note, the only thing that has changed from Challenge Four
+                           is the addition of coordinates within the GhostDetectorActivityMT message</b>
+                        </li>
+                        <li>
+                           The monitor will validate the coordinates in the GhostDetectorActivity message. If they match the last known coordinates of the Ghost they were assigned, 
+                           the ghost image will move from the undetected grid and into thed detected grid, and will
+                           display the system(s) that detected it
+                        </li>
+                        <li>
+                           Once all 10 ghost are detected, they are released back into the undetected grid to allow game play to continue
+                        </li>
+                        </ul>
+                        <br/>
+                        <div class="rux-heading-3">Information about publication and management of Ghost</div>
+                        <ul>
+                           <li>Once a ghost is detected by a system, the Ghost message associated with it will continue to be published.
+                           This allows game play to continue in the event there are more players than ghost, allowing for the same ghost to be assigned/detected to multiple systems</li>
+                        </ul>   
+                        <div class="rux-heading-3">Hints</div>
+                        <br/>
+                        <div>
+                           The UUID of a particular ghost message remains constant, therefore a simple data structure could be used to manage the 10 Ghosts 
+                           as they are republished with updated locations...
+                        </div>
+                     </div>
+                     <img src="hackathon-images/ChallengeFive.svg"/>
+                  </div>
+               </rux-container>
+            </rux-tab-panel>
+            <rux-tab-panel aria-labelledby="tab-id-2">
+               <div style="flex: 1;">               
+                  <rux-container>
+                     <h2 style="display: flex; justify-content: center; ">
+                        <span>Detected Ghosts</span>
+                     </h2>
+                     <div class="container-captured-ghost">
+                        <div class="grid-captured-ghost" id="capturedGhostGrid"></div>
+                     </div>
+                     <br/>
+                     <h2 style="display: flex; justify-content: center;">
+                        <span>Undetected Ghosts</span>
+                     </h2>      
+                     <div class="container-free-ghost">
+                        <div class="grid-free-ghost" id="freeGhostGrid"></div>
+                     </div> 
+                  </rux-container>
+               </div>
+            </rux-tab-panel>
+         </rux-tab-panels>
+      </div>                 
+   </body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" contents="width=device-width, initial-scale=1.0">
+      <title>Ghost Detector Challenge 1</title>
+      <script src="/js/EventSourceManager.js"></script>
+      <script src="/js/ClearOldRows.js"></script>
+      <script src="/js/ChallengeOne.js"></script>
+      <link rel="stylesheet" href="css/CustomHackathon.css"/>
+      <link rel="stylesheet" href="astro-web-components/astro-web-components.css"/>
+      <link rel="icon" type="image/png" href="/hackathon-images/pac-ghost.svg"/>
+      <script type="module" src="/astro-web-components/astro-web-components.esm.js"></script>
+   </head>
+   <body>
+      <div style="display: flex; justify-content: center;">
+         <!-- want to insert attributes but not working ATM: menu-icon="/hackathon-images/pac-ghost.svg" include-icon="true" -->
+         <rux-global-status-bar app-domain="NG" app-name="Ghost Detector Hackathon" app-state="Release" app-state-color="tag2" app-version="2.5.0">
+            <div class="button-group">
+               <a href="/challenge1.html" style="text-decoration: none;">
+                  <rux-button secondary="">Challenge One</rux-button>
+               </a>
+               <a href="/challenge2.html" style="text-decoration: none;">
+                  <rux-button>Challenge Two</rux-button>
+               </a>
+               <a href="/challenge3.html" style="text-decoration: none;">
+                  <rux-button>Challenge Three</rux-button>
+               </a>
+               <a href="/challenge4.html" style="text-decoration: none;">
+                  <rux-button>Challenge Four</rux-button>
+               </a>
+               <a href="/challenge5.html" style="text-decoration: none;">
+                  <rux-button>Challenge Five</rux-button>
+               </a>                      
+            </div>
+            <a href="/index.html" style="text-decoration: none;" slot="right-side">
+               <rux-button icon="home">Home</rux-button>
+            </a>
+         </rux-global-status-bar>
+      </div>
+      <div style="display: flex; flex-flow: column;">
+         <rux-tabs id="tab-set-id-1" style="justify-content: center;">
+             <rux-tab id="tab-id-1" selected="">Prompt</rux-tab>
+             <rux-tab id="tab-id-2">Players</rux-tab>
+         </rux-tabs>
+         <rux-tab-panels aria-labelledby="tab-set-id-1">
+            <rux-tab-panel aria-labelledby="tab-id-1">
+               <rux-container>
+                  <div slot="header">Challenge One: Hello World</div>
+                  <div style="display: flex; gap: 20px;">
+                     <div style="flex: 1;">
+                        <div class="rux-header-5">
+                           The purpose of challenge one is to establish connectivity between the ghost detector and the monitor.
+                        </div>
+                        <br/>
+                        <div class="rux-heading-3">Acceptance Criteria:</div>
+                        <br/>
+                        <div>Send SystemStatus, SubsystemStatus and ServiceStatus messages:</div>
+                        <ul>
+                           <li>With all all mandatory fields filled out. Remember the instuctions for UUID and DescriptiveLabeling.</li>
+                           <li>With a "working" state (feel free to experiment for what works and does not, however the sequence diagram has explicit examples).</li>
+                           <li>At an interval of 1000ms. The monitor allows fluctuations of +/- of 100ms, however anything beyond that will not meet acceptance criteria.</li>
+                        </ul>
+                        <div>
+                           Once the above acceptance criteria is met, the Challenge One state will turn green. If at any point
+                           the an acceptance criteria is not met, the status will turn yellow until the criteria is then met again.
+                        </div>
+                        <br/>
+                        <div>
+                           Once satisfactory status reporting is established per the criteria above, a bonus objective will become available.
+                           Buttons will appear under the player's system listing on the monitor to asynchronously request either service 
+                           status or subsystem status. These buttons will trigger the monitor to send the player's system either a
+                           ServiceStatusDataRequest or SubsystemStatusDataRequest message respectively. The objective is for the player to
+                           asynchronously receive these messages from the monitor and respond appropriately (with the respective 
+                           ServiceStatusDataRequestStatus and SubsystemStatusDataRequestStatus messages).
+                        </div> 
+                        <br/>                       
+                        <div>BONUS Criteria:</div>
+                        <ul>
+                           <li>Respond to the monitor's ServiceStatusDataRequest messages with ServiceStatusDataRequestStatus messages</li>
+                           <li>Respond to the monitor's SubsystemStatusDataRequest messages with SubsystemStatusDataRequestStatus messages</li>
+                        </ul>
+                     </div>
+                     <img src="hackathon-images/ChallengeOne.svg"/>
+                  </div>
+               </rux-container>
+            </rux-tab-panel>
+            <rux-tab-panel aria-labelledby="tab-id-2">
+               <div style="display: flex; gap: 20px;">
+                  <div>
+                     <rux-table>
+                        <rux-table-header>
+                            <rux-table-header-row>
+                                 <rux-table-header-cell>System</rux-table-header-cell>
+                                 <rux-table-header-cell>Challenge 1</rux-table-header-cell>
+                                 <rux-table-header-cell>Challenge 2</rux-table-header-cell>
+                                 <rux-table-header-cell>Challenge 3</rux-table-header-cell>
+                                 <rux-table-header-cell>Challenge 4</rux-table-header-cell>
+                            </rux-table-header-row>
+                        </rux-table-header>
+                        <rux-table-body id="sys-table">
+                           <!-- rows are dynamically generated in here from the ChallegeOne.js function -->
+                        </rux-table-body>
+                     </rux-table>
+                  </div>
+                  <div style="flex: 1;">
+                     <rux-container id="detail-container">
+                        <div slot="header" id="detail-container-header">No System Selected</div>
+                        <div style="display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr));">
+                           <rux-card>
+                              <div slot="header">System Status Message Data</div>
+                              <div id="sys-lbl" class="rux-heading-5"> - </div>
+                              <div class="rux-body-3">Label</div>
+                              <br/>
+                              <div id="sys-uuid" class="rux-heading-5"> - </div>
+                              <div class="rux-body-3">UUID</div>
+                              <br/>
+                              <div id="sys-state" class="rux-heading-5"> - </div>
+                              <div style="display: flex; gap: 2px; align-items: center;">
+                                 <div class="rux-body-3">State</div>   
+                                 <rux-status status='off' id="sys-state-symb"/>
+                              </div>
+                              <br/>
+                              <div id="sys-interval" class="rux-heading-5"> - </div>
+                              <div style="display: flex; gap: 2px; align-items: center;">
+                                 <div class="rux-body-3">Interval</div>   
+                                 <rux-status status='off' id="sys-int-symb"/>
+                              </div>
+                              <div style="padding: 1%; display: flex; justify-content: center">
+                                 <div class="rux-body-3">Last Update:&nbsp;</div>
+                                 <div id="sys-last" class="rux-body-3"> - </div>
+                              </div>
+                           </rux-card>
+                           <rux-card>
+                              <div slot="header">Subsystem Status Message Data</div>
+                              <div id="sub-lbl" class="rux-heading-5"> - </div>
+                              <div class="rux-body-3">Label</div>
+                              <br/>
+                              <div id="sub-uuid" class="rux-heading-5"> - </div>
+                              <div class="rux-body-3">UUID</div>
+                              <br/>
+                              <div id="sub-state" class="rux-heading-5"> - </div>
+                              <div style="display: flex; gap: 2px; align-items: center;">
+                                 <div class="rux-body-3">State</div>   
+                                 <rux-status status='off' id="sub-state-symb"/>
+                              </div>
+                              <br/>
+                              <div id="sub-interval" class="rux-heading-5"> - </div>
+                              <div style="display: flex; gap: 2px; align-items: center;">
+                                 <div class="rux-body-3">Interval</div>   
+                                 <rux-status status='off' id="sub-int-symb"/>
+                              </div>
+                              <div style="padding: 1%; display: flex; justify-content: center">
+                                 <div class="rux-body-3">Last Update:&nbsp;</div>
+                                 <div id="sub-last" class="rux-body-3"> - </div>
+                              </div>
+                           </rux-card>
+                           <rux-card>
+                              <div slot="header">Service Status Message Data</div>
+                              <div id="serv-lbl" class="rux-heading-5"> - </div>
+                              <div class="rux-body-3">Label</div>
+                              <br/>
+                              <div id="serv-uuid" class="rux-heading-5"> - </div>
+                              <div class="rux-body-3">UUID</div>
+                              <br/>
+                              <div id="serv-state" class="rux-heading-5"> - </div>
+                              <div style="display: flex; gap: 2px; align-items: center;">
+                                 <div class="rux-body-3">State</div>   
+                                 <rux-status status='off' id="serv-state-symb"/>
+                              </div>
+                              <br/>
+                              <div id="serv-interval" class="rux-heading-5"> - </div>
+                              <div style="display: flex; gap: 2px; align-items: center;">
+                                 <div class="rux-body-3">Interval</div>   
+                                 <rux-status status='off' id="serv-int-symb"/>
+                              </div>
+                              <div style="padding: 1%; display: flex; justify-content: center">
+                                 <div class="rux-body-3">Last Update:&nbsp;</div>
+                                 <div id="serv-last" class="rux-body-3"> - </div>
+                              </div>
+                           </rux-card>
+                           <rux-card>
+                              <div slot="header" style="display: flex;">
+                                 <div>Subsystem Status Data Request Status Message Data</div>
+                              </div>
+                              <div id="sub-dr-lbl" class="rux-heading-5"> - </div>
+                              <div class="rux-body-3">Label</div>
+                              <br/>
+                              <div id="sub-dr-uuid" class="rux-heading-5"> - </div>
+                              <div class="rux-body-3">UUID</div>
+                              <br/>
+                              <div id="sub-dr-state" class="rux-heading-5"> - </div>
+                              <div style="display: flex; gap: 2px; align-items: center;">
+                                 <div class="rux-body-3">State</div>
+                                 <rux-status id="sub-dr-state-symb" status='off'/>
+                              </div>
+                              <div style="padding: 1%; display: flex; justify-content: center;">
+                                 <rux-button id="sub-dr-button" disabled="true" icon="lock" onclick="">Send Subsystem Status Data Request</rux-button>
+                              </div>
+                              <div style="padding: 1%; display: flex; justify-content: center;">
+                                 <div class="rux-body-3">Request:&nbsp;</div>
+                                 <div id="sub-dr-msg" class="rux-body-3"> - </div>
+                              </div>
+                              <div style="padding: 1%; display: flex; gap: 2px; justify-content: center; align-items: center;">
+                                 <div class="rux-body-3">Response:&nbsp;</div>
+                                 <div id="sub-dr-response" class="rux-body-3"> - </div>   
+                                 <rux-status  id="sub-dr-response-symb" status='off'/>
+                              </div>
+                           </rux-card>
+                           <rux-card>
+                              <div slot="header" style="display: flex;">
+                                 <div>Service Status Data Request Status Message Data</div>
+                              </div>
+                              <div>
+                                 <div id="serv-dr-lbl" class="rux-heading-5" > - </div>
+                                 <div class="rux-body-3">Label</div>
+                                 <br/>
+                                 <div id="serv-dr-uuid" class="rux-heading-5"> - </div>
+                                 <div class="rux-body-3">UUID</div>
+                                 <br/>
+                                 <div id="serv-dr-state" class="rux-heading-5"> - </div>
+                                 <div style="display: flex; gap: 2px; align-items: center;">
+                                    <div class="rux-body-3">State</div>
+                                    <rux-status id="serv-dr-state-symb" status='off'/>
+                                 </div>
+                              </div>
+                              <div style="padding: 1%; display: flex; justify-content: center;">
+                                 <rux-button id="serv-dr-button" disabled="true" icon="lock" onclick="">Send Service Status Data Request</rux-button>
+                              </div>
+                              <div style="padding: 1%; display: flex; justify-content: center;">
+                                 <div class="rux-body-3">Request:&nbsp;</div>
+                                 <div id="serv-dr-msg" class="rux-body-3"> - </div>
+                              </div>
+                              <div style="padding: 1%; display: flex; gap: 2px; justify-content: center; align-items: center;">
+                                 <div class="rux-body-3">Response:&nbsp;</div>
+                                 <div id="serv-dr-response" class="rux-body-3"> - </div>   
+                                 <rux-status id="serv-dr-response-symb" status='off'/>
+                              </div>
+                           </rux-card>
+                        </div>
+                     </rux-container>
+                  </div>
+               </div>
+            </rux-tab-panel>
+         </rux-tab-panels>
+      </div>
+   </body>
+</html>

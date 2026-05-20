@@ -1,0 +1,39 @@
+<CALConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:noNamespaceSchemaLocation="CALConfig.xsd">
+  <UUIDGeneratorType>
+    <!-- <TimeBasedUUIDGenerator clock="/var/lib/libuuid/clock.txt"/>  -->
+    <RandomUUIDGenerator />
+  </UUIDGeneratorType>
+  
+  <UUIDGenerationNamespace>
+    <Name>OAMO Starter Kit CAL Version 3 UUID Name</Name>
+    <ID>00000000-0000-0000-0000-000000000000</ID>
+  </UUIDGenerationNamespace>
+  
+  <SystemLabel>GhostDetector Monitor</SystemLabel>
+  <SystemUUID>
+	  <UUIDName>GhostDetector Monitor</UUIDName>
+  </SystemUUID>
+  
+  <DefaultQoS/>
+  <Connections>
+    <Connection>
+      <Name>default</Name>
+      <Type>uci.types.MessageType</Type>
+      <URL>failover://tcp://localhost:61616</URL>
+    </Connection>
+  </Connections>
+  <Services> 
+    <Service id="GhostDetector Monitor">
+      <ServiceUUID>
+    	  <UUIDName>GhostDetector Monitor Service</UUIDName>
+   	  </ServiceUUID>
+      <SubSystemUUID>
+        <UUIDName>GhostDetector Monitor Subsystem</UUIDName>
+      </SubSystemUUID>   	  
+      <Topics>
+        <DefaultConnection>default</DefaultConnection>
+      </Topics>
+    </Service>
+  </Services>
+</CALConfig>

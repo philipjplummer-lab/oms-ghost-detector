@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" contents="width=device-width, initial-scale=1.0">
+      <title>Ghost Detector Challenge 4</title>
+      <script src="/js/EventSourceManager.js"></script>
+      <script src="/js/ClearOldRows.js"></script>
+      <script src="/js/ChallengeFour.js"></script>
+      <link rel="stylesheet" href="css/CustomHackathon.css"/>
+      <link rel="stylesheet" href="astro-web-components/astro-web-components.css"/>
+      <link rel="icon" type="image/png" href="/hackathon-images/pac-ghost.svg"/>
+      <script type="module" src="/astro-web-components/astro-web-components.esm.js"></script>
+   </head>
+   <body>
+      <div style="display: flex; justify-content: center;">
+         <rux-global-status-bar app-domain="NG" app-name="Ghost Detector Hackathon" app-state="Release" app-state-color="tag2" app-version="2.5.0">
+            <div class="button-group">
+               <a href="/challenge1.html" style="text-decoration: none;">
+                  <rux-button>Challenge One</rux-button>
+               </a>
+               <a href="/challenge2.html" style="text-decoration: none;">
+                  <rux-button>Challenge Two</rux-button>
+               </a>
+               <a href="/challenge3.html" style="text-decoration: none;">
+                  <rux-button>Challenge Three</rux-button>
+               </a>
+               <a href="/challenge4.html" style="text-decoration: none;">
+                  <rux-button secondary="">Challenge Four</rux-button>
+               </a>
+               <a href="/challenge5.html" style="text-decoration: none;">
+                  <rux-button>Challenge Five</rux-button>
+               </a>               
+            </div>
+            <a href="/index.html" style="text-decoration: none;" slot="right-side">
+               <rux-button icon="home">Home</rux-button>
+            </a>
+         </rux-global-status-bar>
+      </div>
+      <div style="display: flex; flex-flow: column;">
+         <rux-tabs id="tab-set-id-1" style="justify-content: center;">
+             <rux-tab id="tab-id-1" selected="">Prompt</rux-tab>
+             <rux-tab id="tab-id-2">Players</rux-tab>
+         </rux-tabs>
+         <rux-tab-panels aria-labelledby="tab-set-id-1">
+            <rux-tab-panel aria-labelledby="tab-id-1">
+               <rux-container>
+                  <div slot="header">Challenge Four: Direct C2 Execution</div>
+                  <div style="display: flex; gap: 20px;">
+                     <div style="flex: 1;">
+                        <div>
+                           The purpose of this challenge is to simulate the execution of a direct C2 capability command, where your ghost 
+                           detector capability is the commanded. 
+                        </div>
+                        <br/>                        
+                        <div class="rux-heading-3">Acceptance Criteria:</div>
+                        <ul>
+                           <li>Send valid GhostDetectorSettingsCommandStatusMT messages in response to a GhostDetectorSettingsCommandMT messages</li>
+                           <li>Send Valid GhostDetectorCommandStatusMT messages in response to GhostDetectorCommandMT messages</li>
+                           <li>*CommandStatusMT response behavior must adhere to the below table</li>
+                           <ul><li>Note the added rule</li></ul>
+                           <li>Provide direct C2 output for capability command execution</li>
+                           <ul>
+                              <li>Send valid GhostDetectorActivityMT messages (start and finish)</li>
+                              <li>Send a valid ProductLocationMT message</li>
+                              <li>Send a valid ProductMetadataMT message </li>
+                           </ul>
+                        </ul>
+                        <div style="padding: 1%; justify-content: left;">
+                           <rux-table >
+                              <rux-table-header>
+                                 <rux-table-header-row>
+                                    <rux-table-header-cell>Command Properties</rux-table-header-cell>
+                                    <rux-table-header-cell>Response</rux-table-header-cell>
+                                 </rux-table-header-row>
+                              </rux-table-header>
+                              <rux-table-body>
+                                 <rux-table-row>
+                                    <rux-table-cell>State == NEW && Priority == 3</rux-table-cell>
+                                    <rux-table-cell>REJECTED</rux-table-cell>
+                                 </rux-table-row>
+                                 <rux-table-row>
+                                    <rux-table-cell>State == NEW && Priority == 2</rux-table-cell>
+                                    <rux-table-cell>ACCEPTED (idle)</rux-table-cell>
+                                 </rux-table-row>
+                                 <rux-table-row style="background-color: #48417f;">
+                                    <rux-table-cell>State == NEW && Priority == 1</rux-table-cell>
+                                    <rux-table-cell>ACCEPTED (execute)</rux-table-cell>
+                                 </rux-table-row>
+                                 <rux-table-row>
+                                    <rux-table-cell>State == CANCEL && ID == ID of active command</rux-table-cell>
+                                    <rux-table-cell>CANCELLED</rux-table-cell>
+                                 </rux-table-row>
+                                 <rux-table-row>
+                                    <rux-table-cell>Any SettingsCommand</rux-table-cell>
+                                    <rux-table-cell>ACCEPTED</rux-table-cell>
+                                 </rux-table-row>
+                              </rux-table-body>
+                           </rux-table>
+                        </div>
+                        <br/>
+                        <div class="rux-heading-3">PART ONE</div>
+                        <br/>
+                        <div>
+                           The first objective is to ACCEPT all settings command messages. It is critical to save the option provided in this 
+                           message for use in part three. Newly received settings commands should overwrite any saved options/settings
+                        </div>
+                        <br/>
+                        <div class="rux-heading-3">PART TWO</div>
+                        <br/>
+                        <div>
+                           The second objective is to ACCEPT and command messages where the state is NEW and the priority is 1, by sending a 
+                           command status message with the ACCEPTED state. The player meeds to include a reference to the resulting 
+                           ghost detector activity (by UUID). It is critical to store the commanding system&#39;ID (i.e., the monitor&#39;s 
+                           system ID) in memory for use in part three of this challenge. 
+                        </div>
+                        <br/>
+                        <div class="rux-heading-3">PART THREE</div>
+                        <br/>
+                        <div>
+                           The third objective is to EXECUTE THE COMMAND and provide direct C2 output for the command execution. Start the 
+                           execution sequence by sending a ghost detector activity message with state ACTIVE_FULLY_CONSTRAINED. The UUID of 
+                           this activity should have been referenced in the prior command status message. 
+                        </div>
+                        <br/>
+                        <div>
+                           Then, provide a product location message which will tell the monitor where to find the product (image). Assume that 
+                           the commanding system (monitor) has the product onboard; indicate this in the ProductLocation
+                           message with the system ID that was saved in part two. Additionally, the product location message should include 
+                           a reference to the sibling product metadata message, which will be send next. 
+                        </div>
+                        <br/>
+                        <div>
+                           This product metadata message will specify the image, by file name, of the ghost that was detected. This file 
+                           name should be the same exact file name that the monitor provided in the settings command in part one. 
+                        </div>
+                        <br/>
+                        <div>
+                           Finally, provide another ghost detector activity with state COMPLETED. The UUID of this ghost detector 
+                           activity must match the first GhostDetectorActivity message, and the activity ID reference from the command status 
+                           in part two.
+                        </div>
+                     </div>
+                     <img src="hackathon-images/ChallengeFour.svg"/>
+                  </div>
+               </rux-container>
+            </rux-tab-panel>
+            <rux-tab-panel aria-labelledby="tab-id-2">
+               <div style="display: flex; gap: 20px;">
+                  <div>
+                     <rux-table>
+                        <rux-table-header>
+                            <rux-table-header-row>
+                                 <rux-table-header-cell>System</rux-table-header-cell>
+                                 <rux-table-header-cell>Challenge 1</rux-table-header-cell>
+                                 <rux-table-header-cell>Challenge 2</rux-table-header-cell>
+                                 <rux-table-header-cell>Challenge 3</rux-table-header-cell>
+                                 <rux-table-header-cell>Challenge 4</rux-table-header-cell>
+                            </rux-table-header-row>
+                        </rux-table-header>
+                        <rux-table-body id="sys-table">
+                           <!-- rows are dynamically generated in here from the ChallegeFour.js function -->
+                        </rux-table-body>
+                     </rux-table>
+                  </div>
+                  <div style="flex: 1;">
+                     <rux-container id="detail-container">
+                        <div slot="header" id="detail-container-header">No System Selected</div>
+                        <div style="display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr));">
+                           <rux-card>
+                              <div slot="header">Controls</div>
+                              <div class="rux-heading-5" style="display: flex; justify-content: center;">Set New Target</div>
+                              <div style="display: flex; justify-content: center;">
+                                 <div style="padding: 1%;"><rux-button id="tgt-btn" disabled="true" icon="lock" onclick="">Send GhostDectectorSettingsCommand</button></div>
+                              </div>
+                              <div style="display: flex; justify-content: center">
+                                 <div id="gds-cmd-last-sent" class="rux-body-3"> - </div>                                    
+                              </div>                                              
+                              <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                 <span class="rux-body-3">Settings Accepted:</span>
+                                 <rux-status id="tgt-stat" status="off"></rux-status>
+                              </div>
+                              <hr/>
+                              <div>
+                                 <div class="rux-heading-5" style="display: flex; justify-content: center;">Find Target</div>
+                                 <div style="display: flex; justify-content: center;">
+                                    <div style="padding: 1%;"><rux-button id="cmd-btn" disabled="true" icon="lock" onclick="">Send GhostDectectorCommand(NEW)</button></div>
+                                 </div>
+                                 <div style="display: flex; justify-content: center">
+                                    <div id="gd-cmd-last-sent" class="rux-body-3"> - </div>                                    
+                                 </div>               
+                                 <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                    <span class="rux-body-3">Command Accepted:</span>
+                                    <rux-status id="cmd-stat" status="off"></rux-status>
+                                 </div>                    
+                              </div>
+                              <rux-accordion style="padding: 1%;">
+                                 <rux-accordion-item>
+                                    <div slot="label">View full report</div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Player Requested Settings Command</span>
+                                       <rux-status id="player-requested-settings" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>"Received" Settings Command Status Received From Player</span>
+                                       <rux-status id="got-received-state-settings" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>"Received" Settings Command Status UUID Matches Command UUID</span>
+                                       <rux-status id="received-settings-uuid-match" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>"Accepted" Settings Command Status Received From Player</span>
+                                       <rux-status id="got-accept-state-settings" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>"Accepted" Settings Command Status UUID Matches Command UUID</span>
+                                       <rux-status id="accept-settings-uuid-match" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Last Settings Command UUID:</span>
+                                       <span id="last-settings-command-uuid">-</span>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Last Settings Command Status UUID:</span>
+                                       <span id="last-settings-status-uuid">-</span>
+                                    </div>
+                                    <br/>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Player Requested Command Priority 1</span>
+                                       <rux-status id="player-requested-p1" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>"Received" Command Status Received From Player</span>
+                                       <rux-status id="got-received-state" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>"Received" Command Status UUID Matches Command UUID</span>
+                                       <rux-status id="received-uuid-match" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>"Accepted" Command Status Received From Player</span>
+                                       <rux-status id="got-accept-state" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>"Accepted" Command Status UUID Matches Command UUID</span>
+                                       <rux-status id="accept-uuid-match" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Last Command UUID:</span>
+                                       <span id="last-command-uuid">-</span>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Last Command Status UUID:</span>
+                                       <span id="last-status-uuid">-</span>
+                                    </div>
+                                 </rux-accordion-item>
+                              </rux-accordion>
+                           </rux-card>
+                           <rux-card>
+                              <div slot="header">Output</div>
+                              <div class="rux-heading-5" style="display: flex; justify-content: center;">Command Execution</div>
+                              <div>
+                                 <div style="padding: 1%;">   
+                                    <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                       <span class="rux-body-3">Ghost Detector Activity</span>
+                                       <rux-status id="act-stat" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; justify-content: center">
+                                       <div id="gd-act-last-received" class="rux-body-3"> - </div>                                    
+                                    </div>    
+                                 </div>
+                                 <div style="padding: 1%;">                           
+                                    <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                       <span class="rux-body-3">Product Location</span>
+                                       <rux-status id="prd-loc-stat" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; justify-content: center">
+                                       <div id="prod-loc-last-received" class="rux-body-3"> - </div>                                    
+                                    </div>
+                                 </div>   
+                                 <div style="padding: 1%;">                                
+                                    <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                       <span class="rux-body-3">Product Metadata</span>
+                                       <rux-status id="prd-mtdt-stat" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; justify-content: center">
+                                       <div id="prod-mtdt-last-received" class="rux-body-3"> - </div>                                    
+                                    </div>   
+                                 </div>                                                      
+                              </div>
+                              <br/>
+                              <div>
+                                 <div style="display: flex; justify-content: center;">
+                                    <span class="rux-heading-5">Product:&nbsp;</span>
+                                    <span id="prd-img-lbl" class="rux-heading-5">None</span>
+                                 </div>
+                                 <hr/>
+                                 <div style="display: flex; justify-content: center">
+                                    <img id="prd-img" src="hackathon-images/Question.svg" style="width: 250px; height: 250px"/>
+                                 </div>
+                                 <div style="display: flex; justify-content: center">
+                                    <span class="rux-body-3">Target/Product Match</span>
+                                    <rux-status id="prd-tgt-stat" style="padding-left: 1%;" status="off"></rux-status>
+                                 </div> 
+                              </div>
+                              <rux-accordion style="padding: 1%;">
+                                 <rux-accordion-item>
+                                    <div slot="label">View full report</div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>"Active" Activity Status Received From Player</span>
+                                       <rux-status id="got-active-state" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>"Active" Activity Status Matches UUID Referenced in Command Status</span>
+                                       <rux-status id="active-uuid-match" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Activity UUID from Activity:</span>
+                                       <span id="activity-uuid">-</span>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Activity UUID in Command Status:</span>
+                                       <span id="command-activity-uuid">-</span>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>"Active" Activity Status Comes from the Correct Subsystem</span>
+                                       <rux-status id="active-state-subsytem-match" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Subsystem UUID from Activity:</span>
+                                       <span id="activity-subsystem-uuid">-</span>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Subsystem UUID:</span>
+                                       <span id="player-subsystem-uuid">-</span>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>"Active" Activity Status Comes from the Correct Capability</span>
+                                       <rux-status id="active-state-capability-match" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Capability UUID from Activity:</span>
+                                       <span id="activity-capabliity-uuid">-</span>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Player Capability UUID:</span>
+                                       <span id="player-capabliity-uuid">-</span>
+                                    </div>
+                                    <br/>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Product Location Received From Player</span>
+                                       <rux-status id="got-prd-loc" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Product Location References Monitor UUID as Location</span>
+                                       <rux-status id="location-monitor-uuid-match" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>System UUID from Product Location:</span>
+                                       <span id="prd-loc-system-uuid">-</span>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Monitor System UUID:</span>
+                                       <span id="system-uuid">-</span>
+                                    </div>
+                                    <br/>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Product Metadata Received From Player</span>
+                                       <rux-status id="got-prd-metadata" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Product Metadata UUID Referenced in Product Location</span>
+                                       <rux-status id="location-metadata-uuid-match" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>UUID from Product Metadata:</span>
+                                       <span id="prd-loc-metadata-uuid">-</span>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Metadata UUID from Product Location:</span>
+                                       <span id="prd-metadata-metadata-uuid">-</span>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>File Name from Product Metadata Matches File Given in Settings Command:</span>
+                                       <rux-status id="file-match" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>File Name from Product Metadata:</span>
+                                       <span id="file-name-metadata">-</span>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>File Name from Settings Command:</span>
+                                       <span id="file-name-settings">-</span>
+                                    </div>
+                                    <br/>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>"Completed" Activity Status Received From Player</span>
+                                       <rux-status id="got-completed-state" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>"Completed" Activity Status Matches UUID Referenced in Command Status</span>
+                                       <rux-status id="completed-uuid-match" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Activity UUID from Activity:</span>
+                                       <span id="activity-uuid">-</span>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Activity UUID in Command Status:</span>
+                                       <span id="command-activity-uuid">-</span>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>"Completed" Activity Status Comes from the Correct Subsystem</span>
+                                       <rux-status id="completed-state-subsytem-match" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Subsystem UUID from Activity:</span>
+                                       <span id="activity-subsystem-uuid">-</span>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Subsystem UUID:</span>
+                                       <span id="player-subsystem-uuid">-</span>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>"Completed" Activity Status Comes from the Correct Capability</span>
+                                       <rux-status id="completed-state-capability-match" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Capability UUID from Activity:</span>
+                                       <span id="activity-capabliity-uuid">-</span>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center;">
+                                       <span>Capability UUID:</span>
+                                       <span id="player-capabliity-uuid">-</span>
+                                    </div>
+                                 </rux-accordion-item>
+                              </rux-accordion>
+                           </rux-card>
+                        </div>
+                     </rux-container>
+                  </div>
+               </div>
+            </rux-tab-panel>
+         </rux-tab-panels>
+      </div>                
+   </body>
+</html>

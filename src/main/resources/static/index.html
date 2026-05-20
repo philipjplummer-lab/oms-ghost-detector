@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" contents="width=device-width, initial-scale=1.0">
+      <title>Ghost Detector Main Page</title>
+      <script src="js/Index.js"></script>
+      <link rel="stylesheet" href="astro-web-components/astro-web-components.css"/>
+      <link rel="stylesheet" href="css/CustomHackathon.css"/>
+      <link rel="icon" type="image/png" href="/hackathon-images/pac-ghost.svg"/>
+      <script type="module" src="astro-web-components/astro-web-components.esm.js"></script>
+   </head>
+   <body>
+      <div style="display: flex; justify-content: center;">
+         <rux-global-status-bar app-domain="NG" app-name="Ghost Detector Hackathon" app-state="Release" app-state-color="tag2" app-version="2.5.0">
+            <div class="button-group">
+               <a href="/challenge1.html" style="text-decoration: none;">
+                  <rux-button>Challenge One</rux-button>
+               </a>
+               <a href="/challenge2.html" style="text-decoration: none;">
+                  <rux-button>Challenge Two</rux-button>
+               </a>
+               <a href="/challenge3.html" style="text-decoration: none;">
+                  <rux-button>Challenge Three</rux-button>
+               </a>
+               <a href="/challenge4.html" style="text-decoration: none;">
+                  <rux-button>Challenge Four</rux-button>
+               </a>
+               <a href="/challenge5.html" style="text-decoration: none;">
+                  <rux-button>Challenge Five</rux-button>
+               </a>
+            </div>
+            <a href="/index.html" style="text-decoration: none;" slot="right-side">
+               <rux-button secondary="" icon="home">Home</rux-button>
+            </a>
+         </rux-global-status-bar>
+      </div>
+      <div style="display: flex; flex-flow: column;">
+         <rux-tabs id="tab-set-id-1" style="justify-content: center;">
+             <rux-tab id="tab-id-1">About</rux-tab>
+             <rux-tab id="tab-id-2">Materials</rux-tab>
+             <rux-tab id="tab-id-3">Preparation</rux-tab>
+             <rux-tab id="tab-id-4">OMS</rux-tab>
+             <rux-tab id="tab-id-5">CAL</rux-tab>
+             <rux-tab id="tab-id-6">Messages</rux-tab>
+         </rux-tabs>
+         <rux-tab-panels aria-labelledby="tab-set-id-1">
+            <rux-tab-panel aria-labelledby="tab-id-1">
+               <rux-container>
+                  <div>
+                     SK CAL Hackathon introduces a set of challenges that builds upon key components of the existing lessons found in the 
+                     Starter Kit while incorporating new material to enhance the learning experience. The program begins with a straightforward 
+                     "Hello World" type example, designed to familiarize newcomers with the foundational concepts and syntax. As participants 
+                     progress, they will encounter increasingly complex tasks that involve implementing new behaviors based on candidate 
+                     normalized behavior, thereby deepening their understanding and application of the material.
+                  </div>
+                  <br/>
+                  <div>
+                     The challenges are thoughtfully designed for newcomers, allowing them to complete the series within a two-day timeframe. 
+                     Participants can engage with the content at their own pace, providing the flexibility to join the program at any time 
+                     that suits their schedule. To further support their learning journey, a Q&A form is included, enabling users to seek 
+                     answers and clarification on any topics or challenges they may face. This interactive component fosters a collaborative 
+                     learning environment, empowering participants to gain confidence and proficiency in their skills as they advance through 
+                     the challenges.
+                  </div>
+               </rux-container>
+            </rux-tab-panel>
+            <rux-tab-panel aria-labelledby="tab-id-2">
+               <rux-container>
+                  <div slot="header">Materials required for this exercise</div>
+                  <div>Hardware:</div>
+                  <ul>
+                     <li>Sandbox computer (with peripherals)</li>
+                  </ul>
+                  <div>Software:</div>
+                  <ul>
+                     <li>Java 8 or C++ 11</li>
+                     <li>IDE & build tools of your choice</li>
+                     <li><b>Ghost Detector</b> SK CAL (vanilla SK CAL will not work)</li>
+                  </ul>
+                  <div>Optional but encouraged:</div>
+                  <ul>
+                     <li>XML/schema viewing software & schema files (GhostDetectorMsg*.xsd, UCI_MessageDefinitions*.xsd)</li>
+                     <li>Java or C++ sample services from the starter kit</li>
+                  </ul>
+               </rux-container>
+            </rux-tab-panel>
+            <rux-tab-panel aria-labelledby="tab-id-3">
+               <rux-container>
+                  <div slot="header" style="justify-content: center;">
+                     Welcome Ghost Hunters! Please review the below informtion to ensure your service is configure appropriately.
+                  </div>
+                  <rux-accordion style="padding: 1%;">
+                     <rux-accordion-item>
+                         <div slot="label">CAL Configuration Code</div>
+                         <div>
+                           Here is a template of the CAL config that your service must use. Create a new XML file (CALConfig.xml) in your 
+                           project directory and paste the below XML code into the file. Be sure to replace all fields in [SQUARE_BRACKETS]
+                           with a unique alphanumeric string of your choice, so long as another player does not use the same alphanumeric 
+                           string. If two or more players use the same alphanumeric string (in particular as the SystemID's UUID and 
+                           SystemLabel) the monitor will not be able to distinguish between the services, likely resulting in failing 
+                           challenges. While the monitor only uses the SystemID's UUID to keep track of which player sends each message 
+                           internally, the front end uses the SystemID's Descriptive Label to more easily reference who is who.
+                         </div>
+                         <pre class="rux-body-2" id="cal-config-example"><!-- String filled by container script --></pre>
+                     </rux-accordion-item>
+                     <rux-accordion-item>
+                        <div slot="label">Development Environment</div>
+                        <div>
+                           Ensure you have set the environment variable to reference the CAL config you created:
+                        </div>
+                        <br/>
+                        <div>OMS_CAL_CONFIG="CALConfig.xml"</div>
+                        <br/>
+                        <div>
+                           REMINDER: You must be using Java 8, with our Ghost Detector SK CAL build added to your classpath.
+                        </div>
+                    </rux-accordion-item>
+                     <rux-accordion-item>
+                        <div slot="label">Assigning UUIDs and DescriptiveLabels</div>
+                        <div>
+                           The UUIDS of all ServiceID, SystemID, and SubsystemID must be set using the CAL configs uniquely generated UUID. An example in java
+                           is provided below, where asbvarName is an instantiated member variable of the AbstractServiceBusConnection.
+                        </div>
+                        <ul>
+                           <li>asbVarName.getMyServiceUUID();</li>
+                           <li>asbVarName.getMySystemUUID();</li>
+                           <li>asbVarName.getMySubSystemUUID();</li>
+                        </ul>
+                        <div>
+                           More importantly, for EVERY message, the two ID fields in the MessageHeader (listed below) MUST include a Descriptive Label:
+                        </div>
+                        <ul>
+                           <li>MessageHeader.SystemID.DescriptiveLabel (set this in the CAL Config file and retreive at runtime with asbVarName.getMySystemLabel())</li>
+                           <li>MessageHeader.ServiceID.DescriptiveLabel (can hardcode this in program)</li>
+                        </ul>               
+                        <div>
+                           This will ensure that your messages can be properly mangaged and displayed by the Monitor.
+                        </div>
+                        <div>
+                           Note: While UUIDS are used for lookups in the program, the descriptive labels will be used to display human readable 
+                           names on the monitor's interface. THIS IS CRUCIAL as this is the only way for the monitor to differentiate who sent a 
+                           particular message!
+                        </div>
+                     </rux-accordion-item> 
+                  </rux-accordion>
+               </rux-container>
+            </rux-tab-panel>
+            <rux-tab-panel aria-labelledby="tab-id-4">
+               <rux-container>
+                  <div slot="header">OMS Concepts In This Exercise</div>
+                  <div>
+                     Bear in mind that the OMS standard is intentionally non-prescriptive to acommodate flexibility in implementation, and that the
+                     software in this exercise should be considered an example of an implementation; that is to say, not everything contained in
+                     the exercise is standardized.
+                  </div>
+                  <br/>
+                  <div>
+                     With that said, OMS beginners may be curious how the concepts in this exercise fit into the OMS architecture. To assist
+                     in relating this exercise to standarized OMS architecture elements, imagine that you have a system attached to a platform.
+                     Your system contains a ghost detector subsystem, which provides a service, that delivers a ghost detector capability. You
+                     are tasked with writing the service that uses the CAL to interface with other systems (namely the monitor system) across 
+                     the platform's ASB. See Figure X from the TRG-002_OMS_Overview training slides, where "your system" has been added in red.
+                  </div>
+                  <br/>
+                  <image src="hackathon-images/GDS-OMS-Diagram.png"></image>
+                  <br/>
+                  <div>
+                     Note that the system is not a standardized OMS architecture component, and that you need only the green data transfer line
+                     for OMS messaging in this case. Additionally, you needn't be concerned with where the commanding (monitor) system lies,
+                     your only concern is that you publish and subscribe to the correct topic(s).
+                  </div>
+               </rux-container>
+            </rux-tab-panel>
+            <rux-tab-panel aria-labelledby="tab-id-5">
+               <rux-container>
+                  <div slot="header">Using the CAL API</div>
+                  <div class="rux-heading-3">Overview</div>
+                  <br/>
+                  <div>
+                     From the OMS D&D CAL Spec. (Document OMSC-SPC-001) “The Critical Abstraction Layer (CAL) is an OMS architecture concept… 
+                     realized by a CAL Implementation that supports the CAL Application Programming Interface (API) through which Subsystems, 
+                     Services, and Isolators interact with the CAL messaging library as shown in Figure 4.0-1, CAL Client Stack. The API includes 
+                     interfaces to CAL Messages as well as the methods for publishing and receiving those messages.”
+                  </div>
+                  <br/>
+                  <img src="hackathon-images/CAL-Diagram.png"/>
+                  <br/>
+                  <div class="rux-heading-3">Getting Connected</div>
+                  <br/>
+                  <div>
+                     To start this exercise, you will need to connect to the Abstract Service Bus and initialize your readers and writers. The 
+                     sample Java and C++ services from the starter kit are great references that show precisely how this is done; in fact, they 
+                     can easily be repurposed as a starting point for this exercise if you wish to do so. Otherwise, you will need to:
+                  </div>
+                  <ul>
+                     <li>Use the AbstactServiceBusConnectionFactoryLoader to obtain an instance of AbstractServiceBusConnectionFactory</li>
+                     <li>Use this AbstractServiceBusConnectionFactory object to instantiate an AbstractServiceBusConnection</li>
+                     <li>Use this AbstractServiceBusConnection object to create your readers and writers as needed</li>
+                  </ul>
+                  <br/>
+                  <div class="rux-heading-3">Building Messages</div>
+                  <br/>
+                  <div>
+                     In this exercise, you will be using the Ghost Detector Starter Kit CAL API to implement business logic that builds and reads 
+                     data from CAL Messages.
+                  </div>
+                  <br/>
+                  <div>
+                     From the OMS D&D CAL Spec. (OMSC-SPC-001): “The CAL API is defined by the translation of the OMS Message Schema, an XML 
+                     Schema Definition (XSD) file, to software message types… The CAL API provides the means for the creation of these CAL Messages 
+                     as well as the setting and accessing of their fields.”
+                  </div>
+                  <br/>
+                  <div>
+                     From the Java CAL Implementation Spec. (OMSC-SPC-007): “In Java CAL Implementations, objects are used to represent all types, 
+                     both primitive and complex… Java CAL Clients will use the “new” operator… to create sub-message objects before setting them 
+                     within the larger message object.” 
+                  </div>
+                  <br/>
+                  <div>
+                     Similarly, from the C++ CAL Implementation Spec. (OMSC-SPC-008): “Each schema component declared in the OMS Schema Definition 
+                     is generally realized as a C++ Accessor class… In the declaration of an Accessor, a set of similar member functions are 
+                     generated for each instantiation of a class.”
+                  </div>
+                  <br/>
+                  <div>
+                     The tools that you need to build and read CAL messages programmatically (i.e., schema component classes and their 
+                     methods/functions) are delivered by the CAL API through the .jar or .h files. For each message you want to publish, you will 
+                     need import/include the message type class/header, and all of the necessary sub-message type classes/headers from the CAL API. 
+                     Then, you will instantiate each class that you need as an object, and piece the message together using the get() and set() 
+                     methods/functions of those classes.
+                  </div>
+               </rux-container>
+            </rux-tab-panel>
+            <rux-tab-panel aria-labelledby="tab-id-6">
+               <div style="display: flex; gap: 20px;">
+                  <div>
+                     <rux-container>
+                        <rux-tree-node id="tree-root" data-labelOnly>Sample Messages
+                           <rux-tree-node aria-level="2" slot="node" data-labelOnly>Player Messages
+                              <rux-tree-node aria-level="3" slot="node" data-labelOnly>Challenge One
+                                 <rux-tree-node aria-level="4" slot="node" data-msg="systemStatusExample">System Status</rux-tree-node>
+                                 <rux-tree-node aria-level="4" slot="node" data-msg="subsystemStatusExample">Subsystem Status</rux-tree-node>
+                                 <rux-tree-node aria-level="4" slot="node" data-msg="serviceStatusExample">Service Status</rux-tree-node>
+                                 <rux-tree-node aria-level="4" slot="node" data-msg="subsystemStatusDataRequestStatusExample">Subsystem Status Data Request Status</rux-tree-node>
+                                 <rux-tree-node aria-level="4" slot="node" data-msg="serviceStatusDataRequestStatusExample">Service Status Data Request Status</rux-tree-node>
+                              </rux-tree-node>
+                              <rux-tree-node aria-level="3" slot="node" data-labelOnly>Challenge Two   
+                                 <rux-tree-node aria-level="4" slot="node" data-msg="ghostDetectorCapabilityExample">Ghost Detector Capability</rux-tree-node>
+                                 <rux-tree-node aria-level="4" slot="node" data-msg="ghostDetectorCapabilityStatusExample">Ghost Detector Capability Status</rux-tree-node>
+                              </rux-tree-node>
+                              <rux-tree-node aria-level="3" slot="node" data-labelOnly>Challenge Three   
+                                 <rux-tree-node aria-level="4" slot="node" data-msg="ghostDetectorCommandStatusExample">Ghost Detector Command Status</rux-tree-node>
+                                 <rux-tree-node aria-level="4" slot="node" data-msg="ghostDetectorSettingsCommandStatusExample">Ghost Detector Settings Command Status</rux-tree-node>
+                              </rux-tree-node>
+                              <rux-tree-node aria-level="3" slot="node" data-labelOnly>Challenge Four
+                                 <rux-tree-node aria-level="4" slot="node" data-msg="ghostDetectorActivityExample">Ghost Detector Activity Status</rux-tree-node>
+                                 <rux-tree-node aria-level="4" slot="node" data-msg="productLocationExample">Product Location</rux-tree-node>
+                                 <rux-tree-node aria-level="4" slot="node" data-msg="productMetadataExample">Product Metadata</rux-tree-node>
+                              </rux-tree-node>
+                           </rux-tree-node>
+                           <rux-tree-node aria-level="2" slot="node" data-labelOnly>Monitor Messages
+                              <rux-tree-node aria-level="3" slot="node" data-labelOnly>Challenge One
+                                 <rux-tree-node aria-level="4" slot="node" data-msg="subsystemStatusDataRequestExample">Subsystem Status Data Request</rux-tree-node>
+                                 <rux-tree-node aria-level="4" slot="node" data-msg="serviceStatusDataRequestExample">Service Status Data Request</rux-tree-node>
+                              </rux-tree-node>
+                              <rux-tree-node aria-level="3" slot="node" data-labelOnly>Challenge Three   
+                                 <rux-tree-node aria-level="4" slot="node" data-msg="ghostDetectorCommandExample">Ghost Detector Command</rux-tree-node>
+                                 <rux-tree-node aria-level="4" slot="node" data-msg="ghostDetectorSettingsCommandExample">Ghost Detector Settings Command</rux-tree-node>
+                              </rux-tree-node>
+                              <rux-tree-node aria-level="3" slot="node" data-labelOnly>Challenge Five
+                                 <rux-tree-node aria-level="4" slot="node" data-msg="ghostExample">Ghost</rux-tree-node>
+                              </rux-tree-node>
+                           </rux-tree-node>
+                        </rux-tree-node>
+                     </rux-container>
+                  </div>
+                  <div style="flex: 1;">
+                     <rux-container>
+                        <div slot="header" id="message-container-header">No Message Selected</div>
+                        <div>
+                           <pre class="rux-body-2" id="message-example"><!-- String filled by container script --></pre>
+                        </div>
+                     </rux-container>
+                  </div>
+               </div>
+            </rux-tab-panel>
+         </rux-tab-panels>
+      </div>
+   </body>
+</html>

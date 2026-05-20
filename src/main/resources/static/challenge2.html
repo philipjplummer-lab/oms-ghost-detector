@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" contents="width=device-width, initial-scale=1.0">
+      <title>Ghost Detector Challenge 2</title>
+      <script src="/js/EventSourceManager.js"></script>
+      <script src="/js/ClearOldRows.js"></script>
+      <script src="/js/ChallengeTwo.js"></script>
+      <link rel="stylesheet" href="css/CustomHackathon.css"/>
+      <link rel="stylesheet" href="astro-web-components/astro-web-components.css"/>
+      <link rel="icon" type="image/png" href="/hackathon-images/pac-ghost.svg"/>
+      <script type="module" src="/astro-web-components/astro-web-components.esm.js"></script>
+   </head>
+   <body>
+      <div style="display: flex; justify-content: center;">
+         <rux-global-status-bar app-domain="NG" app-name="Ghost Detector Hackathon" app-state="Release" app-state-color="tag2" app-version="2.5.0">
+            <div class="button-group">
+               <a href="/challenge1.html" style="text-decoration: none;">
+                  <rux-button>Challenge One</rux-button>
+               </a>
+               <a href="/challenge2.html" style="text-decoration: none;">
+                  <rux-button secondary="">Challenge Two</rux-button>
+               </a>
+               <a href="/challenge3.html" style="text-decoration: none;">
+                  <rux-button>Challenge Three</rux-button>
+               </a>
+               <a href="/challenge4.html" style="text-decoration: none;">
+                  <rux-button>Challenge Four</rux-button>
+               </a>
+               <a href="/challenge5.html" style="text-decoration: none;">
+                  <rux-button>Challenge Five</rux-button>
+               </a>                      
+            </div>
+            <a href="/index.html" style="text-decoration: none;" slot="right-side">
+               <rux-button icon="home">Home</rux-button>
+            </a>
+         </rux-global-status-bar>
+      </div>
+      <div style="display: flex; flex-flow: column;">
+         <rux-tabs id="tab-set-id-1" style="justify-content: center;">
+             <rux-tab id="tab-id-1" selected="">Prompt</rux-tab>
+             <rux-tab id="tab-id-2">Players</rux-tab>
+         </rux-tabs>
+         <rux-tab-panels aria-labelledby="tab-set-id-1">
+            <rux-tab-panel aria-labelledby="tab-id-1">
+               <rux-container>
+                  <div slot="header">Challenge Two: Advertise Capability</div>
+                  <div style="display: flex; gap: 20px;">
+                     <div style="flex: 1;">
+                        <div>
+                           The purpose of this challenge is for the player to advertise thier capability to detect ghosts, so that later, the monitor 
+                           can command it. For now, the objective is to send a valid GhostDetectorCapabilityMT message to establish the 
+                           capability itself, and send GhostDetectorCapabilityStatusMT messages at a regular interval of 1Hz (1000ms). The Schema
+                           was designed to be simple, therefore only one capability exists (i.e. no need to worry about creating and/or parsing more 
+                           than one entry in any bounded list across any message).
+                        </div>
+                        <br/>                       
+                        <div class="rux-heading-3">Acceptance Criteria:</div>
+                        <ul>
+                           <li>Send a valid GhostDetectorCapabilityMT message</li>
+                           <li>Send valid GhostDetectorCapabilityStatusMT messages every 1000ms</li>
+                        </ul>
+                     </div>
+                     <img src="hackathon-images/ChallengeTwo.svg"/>
+                  </div>
+               </rux-container>
+            </rux-tab-panel>
+            <rux-tab-panel aria-labelledby="tab-id-2">
+               <div style="display: flex; gap: 20px;">
+                  <div>
+                     <rux-table>
+                        <rux-table-header>
+                            <rux-table-header-row>
+                                 <rux-table-header-cell>System</rux-table-header-cell>
+                                 <rux-table-header-cell>Challenge 1</rux-table-header-cell>
+                                 <rux-table-header-cell>Challenge 2</rux-table-header-cell>
+                                 <rux-table-header-cell>Challenge 3</rux-table-header-cell>
+                                 <rux-table-header-cell>Challenge 4</rux-table-header-cell>
+                            </rux-table-header-row>
+                        </rux-table-header>
+                        <rux-table-body id="sys-table">
+                           <!-- rows are dynamically generated in here from the ChallegeTwoCopy.js function -->
+                        </rux-table-body>
+                     </rux-table>
+                  </div>
+                  <div style="flex: 1;">
+                     <rux-container id="detail-container">
+                        <div slot="header" id="detail-container-header">No System Selected</div>
+                        <div style="display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr));">
+                           <rux-card>
+                              <div slot="header">Capability Status Message Data</div>
+                              <div id="cape-lbl" class="rux-heading-5"> - </div>
+                              <div class="rux-body-3">Label</div>
+                              <br/>
+                              <div id="cape-uuid" class="rux-heading-5"> - </div>
+                              <div class="rux-body-3">UUID</div>
+                              <br/>
+                              <div id="cape-state" class="rux-heading-5"> - </div>
+                              <div style="display: flex; gap: 2px; align-items: center;">
+                                 <div class="rux-body-3">State</div>   
+                                 <rux-status id="cape-state-symb" status='off' />
+                              </div>
+                              <br/>
+                              <div id="cape-interval" class="rux-heading-5"> - </div>
+                              <div style="display: flex; gap: 2px; align-items: center;">
+                                 <div class="rux-body-3">Interval</div>   
+                                 <rux-status id="cape-int-symb" status='off'/>
+                              </div>
+                              <div style="padding: 1%; display: flex; gap: 2px; align-items: center; justify-content: center">
+                                 <div class="rux-body-3">Last Update:&nbsp;</div>
+                                 <div id="cape-last" class="rux-body-3"> - </div>
+                              </div>
+                           </rux-card>
+                        </div>
+                     </rux-container>
+                  </div>
+               </div>
+            </rux-tab-panel>
+         </rux-tab-panels>
+      </div>
+   </body>
+</html>

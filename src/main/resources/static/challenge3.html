@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" contents="width=device-width, initial-scale=1.0">
+      <title>Ghost Detector Challenge 3</title>
+      <script src="/js/EventSourceManager.js"></script>
+      <script src="/js/ClearOldRows.js"></script>
+      <script src="/js/ChallengeThree.js"></script>
+      <link rel="stylesheet" href="css/CustomHackathon.css"/>
+      <link rel="stylesheet" href="astro-web-components/astro-web-components.css"/>
+      <link rel="icon" type="image/png" href="/hackathon-images/pac-ghost.svg"/>
+      <script type="module" src="/astro-web-components/astro-web-components.esm.js"></script>
+   </head>
+   <body>
+      <div style="display: flex; justify-content: center;">
+         <rux-global-status-bar app-domain="NG" app-name="Ghost Detector Hackathon" app-state="Release" app-state-color="tag2" app-version="2.5.0">
+            <div class="button-group">
+               <a href="/challenge1.html" style="text-decoration: none;">
+                  <rux-button>Challenge One</rux-button>
+               </a>
+               <a href="/challenge2.html" style="text-decoration: none;">
+                  <rux-button>Challenge Two</rux-button>
+               </a>
+               <a href="/challenge3.html" style="text-decoration: none;">
+                  <rux-button secondary="">Challenge Three</rux-button>
+               </a>
+               <a href="/challenge4.html" style="text-decoration: none;">
+                  <rux-button>Challenge Four</rux-button>
+               </a>
+               <a href="/challenge5.html" style="text-decoration: none;">
+                  <rux-button>Challenge Five</rux-button>
+               </a>                      
+            </div>
+            <a href="/index.html" style="text-decoration: none;" slot="right-side">
+               <rux-button icon="home">Home</rux-button>
+            </a>
+         </rux-global-status-bar>
+      </div>
+      <div style="display: flex; flex-flow: column;">
+         <rux-tabs id="tab-set-id-1" style="justify-content: center;">
+             <rux-tab id="tab-id-1" selected="">Prompt</rux-tab>
+             <rux-tab id="tab-id-2">Players</rux-tab>
+         </rux-tabs>
+         <rux-tab-panels aria-labelledby="tab-set-id-1">
+            <rux-tab-panel aria-labelledby="tab-id-1">
+               <rux-container>
+                  <div slot="header">Challenge Three: C2 Primitive Behavior</div>
+                  <div style="display: flex; gap: 20px;">
+                     <div style="flex: 1;">
+                        <div>
+                           The purpose of this challenge is to validate the primitive C2 behavior of a players capability by responding to a variety 
+                           of command messages with predetermined command status responses.
+                        </div>
+                        <br/>                        
+                        <div class="rux-heading-3">Acceptance Criteria:</div>
+                        <ul>
+                           <li>Send valid GhostDetectorCommandStatusMT messages in response to GhostDetectorCommandMT messages</li>
+                           <li>Send Valid GhostDetectorSettingsCommandStatusMT messages in response to GhostDetectorSettingsCommandMT messages</li>
+                           <li>*CommandStatusMT response patterns must adhere to the below table</li>
+                        </ul>
+                        <div style="padding: 1%; justify-content: left;">
+                           <rux-table >
+                              <rux-table-header>
+                                 <rux-table-header-row>
+                                    <rux-table-header-cell>Command Properties</rux-table-header-cell>
+                                    <rux-table-header-cell>Response</rux-table-header-cell>
+                                 </rux-table-header-row>
+                              </rux-table-header>
+                              <rux-table-body>
+                                 <rux-table-row>
+                                    <rux-table-cell>State == NEW && Priority == 3</rux-table-cell>
+                                    <rux-table-cell>REJECTED</rux-table-cell>
+                                 </rux-table-row>
+                                 <rux-table-row>
+                                    <rux-table-cell>State == NEW && Priority == 2</rux-table-cell>
+                                    <rux-table-cell>ACCEPTED (idle)</rux-table-cell>
+                                 </rux-table-row>
+                                 <rux-table-row>
+                                    <rux-table-cell>State == CANCEL && ID == ID of active command</rux-table-cell>
+                                    <rux-table-cell>CANCELLED</rux-table-cell>
+                                 </rux-table-row>
+                                 <rux-table-row>
+                                    <rux-table-cell>Any SettingsCommand</rux-table-cell>
+                                    <rux-table-cell>ACCEPTED</rux-table-cell>
+                                 </rux-table-row>
+                              </rux-table-body>
+                           </rux-table>
+                        </div>
+                        <br/>
+                        <div class="rux-heading-3">PART ONE</div>
+                        <br/>
+                        <div>
+                           The first objective is to REJECT all command messages where the command state is NEW and the priority is 3, by 
+                           sending a command status message with the REJECTED state.
+                        </div>
+                        <br/>
+                        <div class="rux-heading-3">PART TWO</div>
+                        <br/>
+                        <div>
+                           The second objective is to ACCEPT command messages where the command state is NEW and the priority is 2, by sending 
+                           a command status message with the ACCEPTED state. A player should save this command ID in memory as the “active” command 
+                           until cancelled or overwritten by a new command.
+                        </div>
+                        <br/>
+                        <div>
+                           The third objective is to CANCEL the active command when a command messages is received where the command state is 
+                           CANCEL and the command UUID matches the active command.
+                        </div>
+                        <br/>
+                        <div class="rux-heading-3">PART THREE</div>
+                        <br/>
+                        <div>
+                           The fourth objective is to ACCEPT all settings command messages. The GhostDetectorSettingsCommandMT contains an option 
+                           for the GhostDetectionCapability that will tell it which ghost to look for. Players 'may' be commanded to find a ghost in 
+                           the future, therefore it might make sense to save this setting in memory…
+                        </div>
+                     </div>
+                     <img src="hackathon-images/ChallengeThree.svg"/>
+                  </div>
+               </rux-container>
+            </rux-tab-panel>
+            <rux-tab-panel aria-labelledby="tab-id-2">
+               <div style="display: flex; gap: 20px;">
+                  <div>
+                     <rux-table>
+                        <rux-table-header>
+                            <rux-table-header-row>
+                                 <rux-table-header-cell>System</rux-table-header-cell>
+                                 <rux-table-header-cell>Challenge 1</rux-table-header-cell>
+                                 <rux-table-header-cell>Challenge 2</rux-table-header-cell>
+                                 <rux-table-header-cell>Challenge 3</rux-table-header-cell>
+                                 <rux-table-header-cell>Challenge 4</rux-table-header-cell>
+                            </rux-table-header-row>
+                        </rux-table-header>
+                        <rux-table-body id="sys-table">
+                           <!-- rows are dynamically generated in here from the ChallegeThreeCopy.js function -->
+                        </rux-table-body>
+                     </rux-table>
+                  </div>
+                  <div style="flex: 1;">
+                     <rux-container id="detail-container">
+                        <div slot="header" id="detail-container-header">No System Selected</div>
+                        <div style="display: grid; gap: 20px; grid-template-columns: repeat(1, minmax(0, 1fr));">
+                           <rux-card>
+                              <div slot="header">Step One: Demonstrate Command Rejection</div>
+                              <div>
+                                 <div style="display: flex; justify-content: center;">
+                                    <div style="padding: 1%;"><rux-button id="step-1" disabled="true" icon="lock" onclick="">Send GhostDectectorCommand(NEW)</button></div>
+                                 </div>                   
+                                 <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                    <span>Received GhostDetectorCommandStatusMT with "Rejected"</span>
+                                    <rux-status id="step-1-symb" style="padding-left: 1%;" status="off"></rux-status>
+                                 </div>                                         
+                              </div>
+                              <rux-accordion style="padding: 1%;">
+                                 <rux-accordion-item>
+                                    <div slot="label">View full report</div>
+                                    <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                       <span>Player Requested Priority 3 Command</span>
+                                       <rux-status id="player-requested-p3" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                       <span>"Received" Status Received From Player</span>
+                                       <rux-status id="got-received-state" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                       <span>"Received" Status UUID Matches Command UUID</span>
+                                       <rux-status id="received-uuid-match" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                       <span>"Rejected" Status Received From Player</span>
+                                       <rux-status id="got-reject-state" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                       <span>"Rejected" Status UUID Matches Command UUID</span>
+                                       <rux-status id="reject-uuid-match" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                       <span>Last Command UUID:</span>
+                                       <span id="last-command-uuid">-</span>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                       <span>Last Status UUID:</span>
+                                       <span id="last-status-uuid">-</span>
+                                    </div>
+                                 </rux-accordion-item>
+                              </rux-accordion>
+                           </rux-card>
+                           <rux-card>
+                              <div slot="header">Step Two: Demonstrate Command Acceptance and Cancellation</div>
+                              <div>
+                                 <div style="display: flex; justify-content: center;">
+                                    <div style="padding: 1%;"><rux-button id="step-2-1" disabled="true" icon="lock" onclick="">Send GhostDectectorCommand(NEW)</button></div>
+                                 </div>               
+                                 <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                    <span>Received GhostDetectorStatusCommandMT with "Accept"</span>
+                                    <rux-status id="step-2-1-symb" style="padding-left: 1%;" status="off"></rux-status>
+                                 </div>                    
+                              </div>
+                              <div>
+                                 <div style="display: flex; justify-content: center;">
+                                    <div style="padding: 1%;"><rux-button id="step-2-2" disabled="true" icon="lock" onclick="">Send GhostDectectorCommand(CANCELED)</button></div>
+                                 </div>               
+                                 <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                    <span>Received GhostDetectorStatusCommandMT with "Cancel"</span>
+                                    <rux-status id="step-2-2-symb" style="padding-left: 1%;" status="off"></rux-status>
+                                 </div>                                
+                              </div>
+                              <rux-accordion style="padding: 1%;">
+                                 <rux-accordion-item>
+                                    <div slot="label">View full report</div>
+                                    <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                       <span>Player Requested Priority 2 Command</span>
+                                       <rux-status id="player-requested-p2" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                       <span>"Received" Status Received From Player</span>
+                                       <rux-status id="got-received-state" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                       <span>"Received" Status UUID Matches Command UUID</span>
+                                       <rux-status id="received-uuid-match" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                       <span>"Accepted" Status Received From Player</span>
+                                       <rux-status id="got-accept-state" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                       <span>"Accepted" Status UUID Matches Command UUID</span>
+                                       <rux-status id="accept-uuid-match" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                       <span>"Cancelled" Status Received From Player</span>
+                                       <rux-status id="got-cancel-state" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                       <span>"Cancelled" Status UUID Matches Command UUID</span>
+                                       <rux-status id="cancel-uuid-match" style="padding-left: 1%;" status="off"></rux-status>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                       <span>Last Command UUID:</span>
+                                       <span id="last-command-uuid">-</span>
+                                    </div>
+                                    <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                       <span>Last Status UUID:</span>
+                                       <span id="last-status-uuid">-</span>
+                                    </div>
+                                 </rux-accordion-item>
+                              </rux-accordion>
+                           </rux-card>
+                           <rux-card>
+                              <div slot="header">Step Three: Demonstrate Settings Command Acceptance</div>
+                              <div>
+                                 <div style="display: flex; justify-content: center;">
+                                    <div style="padding: 1%;"><rux-button id="step-3" disabled="true" icon="lock" onclick="">Send GhostDectectorSettingsCommand</button></div>
+                                 </div>               
+                                 <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                    <span>Received GhostDetectorSettingsCommandStatusMT with "Accept"</span>
+                                    <rux-status id="step-3-symb" style="padding-left: 1%;" status="off"></rux-status>
+                                 </div>                    
+                              </div>
+                              <rux-accordion-item>
+                                 <div slot="label">View full report</div>
+                                 <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                    <span>Player Requested Settings Command</span>
+                                    <rux-status id="player-requested-settings" style="padding-left: 1%;" status="off"></rux-status>
+                                 </div>
+                                 <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                    <span>"Received" Status Received From Player</span>
+                                    <rux-status id="got-received-state-settings" style="padding-left: 1%;" status="off"></rux-status>
+                                 </div>
+                                 <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                    <span>"Received" Status UUID Matches Command UUID</span>
+                                    <rux-status id="received-settings-uuid-match" style="padding-left: 1%;" status="off"></rux-status>
+                                 </div>
+                                 <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                    <span>"Accepted" Status Received From Player</span>
+                                    <rux-status id="got-accept-state-settings" style="padding-left: 1%;" status="off"></rux-status>
+                                 </div>
+                                 <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                    <span>"Accepted" Status UUID Matches Command UUID</span>
+                                    <rux-status id="accept-settings-uuid-match" style="padding-left: 1%;" status="off"></rux-status>
+                                 </div>
+                                 <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                    <span>Last Command UUID:</span>
+                                    <span id="last-settings-command-uuid">-</span>
+                                 </div>
+                                 <div style="display: flex; gap: 2px; align-items: center; justify-content: center">
+                                    <span>Last Status UUID:</span>
+                                    <span id="last-settings-status-uuid">-</span>
+                                 </div>
+                              </rux-accordion-item>  
+                           </rux-card>
+                        </div>
+                     </rux-container>
+                  </div>
+               </div>
+            </rux-tab-panel>
+         </rux-tab-panels>
+      </div>
+   </body>
+</html>

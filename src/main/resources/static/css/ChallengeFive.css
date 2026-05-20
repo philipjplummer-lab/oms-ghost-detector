@@ -1,0 +1,94 @@
+:root {
+   --color-background: #101923;
+   --radius-base: 3px;
+   --spacing-4: 1rem;
+   --spacing-2: 0.5rem;
+}
+
+/* referenceby html */
+.container-captured-ghost {
+   max-width: 1400px;
+   height: 250px;
+   margin: 0 auto;
+   padding: var(--spacing-4);
+   background-color: var(--color-background);
+   border-radius: var(--radius-base);
+}
+
+/* The actual row/grid for captured ghost */
+.grid-captured-ghost {
+   display: grid;
+   grid-template-columns: repeat(10, 1fr);
+   gap: var(--spacing-2);
+   background-color: var(--color-background);
+   padding: var(--spacing-2);
+   border-radius: var(--radius-base);
+   margin-bottom: var(--spacing-2);
+}
+
+.grid-cell-captured-ghost {
+   /* Keep square */
+   aspect-ratio: 1;
+   display: flex;
+   flex-direction: column;
+   background-color: #172635;
+   border-radius: var(--radius-base);
+   position: relative;
+}
+
+.grid-cell-captured-ghost:hover {
+   transform: scale(1.2);
+}
+
+/* Used to show the captured by system text */
+.grid-cell-captured-ghost .captured-text {
+   position: absolute;
+   overflow: visible;
+   top: 100%;
+   right: 0;
+   left: 0;
+   z-index: 10;
+   font-size: medium;
+   text-align: center;
+   opacity: 1;
+   /* transform: translateY(-100%); */
+}
+
+/* Referenced by html */
+.container-free-ghost {
+   max-width: 1400px;
+   margin: 0 auto;
+   padding: var(--spacing-4);
+   background-color: var(--color-background);
+   border-radius: var(--radius-base);
+}
+
+/* actual grid grid of the free ghost */
+.grid-free-ghost {
+   display: grid;
+   grid-template-columns: repeat(10, 1fr);
+   grid-template-rows: repeat(4, 1fr);
+   gap: var(--spacing-2);
+   background-color: var(--color-background);
+   padding: var(--spacing-2);
+   border-radius: var(--radius-base);
+   aspect-ratio: 2.5;
+}
+
+/* cells in grid of free ghost */
+.grid-cell-free-ghost {
+   /* Keep square */
+   aspect-ratio: 1;
+   background-color: #172635;
+   border-radius: var(--radius-base);
+   position: relative;
+   overflow: hidden;
+}
+
+/* used to make images fit correctly */
+.grid-cell-free-ghost img, .grid-cell-captured-ghost img {
+   width: 100%;
+   height: 100%;
+   /* maintain aspect ratio when filling container */
+   object-fit: contain;
+}
