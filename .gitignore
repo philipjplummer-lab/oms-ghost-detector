@@ -1,3 +1,25 @@
-target
-local-repo
+# Build output
+target/
+
+# Maven repo filled by the build; only the vendored CAL jars are tracked
+local-repo/*
+!local-repo/uci/
+*.lastUpdated
 *lastUpdated.properties
+_remote.repositories
+resolver-status.properties
+maven-metadata-local.xml
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+.factorypath
+
+# OS / misc
+.DS_Store
+Thumbs.db
+*.log
