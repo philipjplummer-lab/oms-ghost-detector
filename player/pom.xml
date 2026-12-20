@@ -1,0 +1,46 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>phil.gd</groupId>
+  <artifactId>phil-ghost-detector</artifactId>
+  <version>0.1.0</version>
+
+  <properties>
+    <maven.compiler.source>1.8</maven.compiler.source>
+    <maven.compiler.target>1.8</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <repositories>
+    <repository>
+      <id>gd-local</id>
+      <url>file://${project.basedir}/../local-repo</url>
+    </repository>
+  </repositories>
+
+  <dependencies>
+    <dependency><groupId>uci.cal</groupId><artifactId>uci-cal-api</artifactId><version>2.5.0gd</version></dependency>
+    <dependency><groupId>uci.cal</groupId><artifactId>uci-cal-jms</artifactId><version>2.5.0gd</version></dependency>
+    <dependency><groupId>uci.cal</groupId><artifactId>uci-externalizer-xml</artifactId><version>2.5.0gd</version></dependency>
+
+    <!-- Copied from ../pom.xml. The CAL jars' poms declare no dependencies, so these must be listed here. -->
+    <!-- ActiveMQ: the JMS message broker/client that uci-cal-jms uses to send and receive messages -->
+    <dependency><groupId>org.apache.activemq</groupId><artifactId>activemq-broker</artifactId><version>5.16.7</version></dependency>
+    <dependency><groupId>org.apache.activemq</groupId><artifactId>activemq-client</artifactId><version>5.16.7</version></dependency>
+    <!-- reload4j: maintained drop-in replacement for log4j 1.2.x (same org.apache.log4j classes) -->
+    <dependency><groupId>ch.qos.reload4j</groupId><artifactId>reload4j</artifactId><version>1.2.19</version></dependency>
+    <!-- JAXB: XML binding used by uci-externalizer-xml; removed from the JDK in Java 11, so needed on Java 17 -->
+    <dependency><groupId>javax.xml.bind</groupId><artifactId>jaxb-api</artifactId><version>2.3.1</version></dependency>
+    <dependency><groupId>org.glassfish.jaxb</groupId><artifactId>jaxb-runtime</artifactId><version>2.3.2</version></dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.1.0</version>
+        <configuration><mainClass>phil.gd.PhilGhostDetector</mainClass></configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
