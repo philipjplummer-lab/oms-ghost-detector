@@ -23,6 +23,9 @@ public class PhilGhostDetector {
     private final MessageWriter<SystemStatusMT> systemWriter;
     private final MessageWriter<SubsystemStatusMT> subsystemWriter;
     private final MessageWriter<ServiceStatusMT> serviceWriter;
+    private final MessageWriter<GhostDetectorCapabilityMT> capabilityWriter;
+    private final MessageWriter<GhostDetectorCapabilityStatusMT> capabilityStatusWriter;
+    private final CapabilityID_Type capabilityId;   // made once, reused in every message
     private final Instant start = Instant.now();
 
     @SuppressWarnings("unchecked")
@@ -35,6 +38,12 @@ public class PhilGhostDetector {
         systemWriter    = (MessageWriter<SystemStatusMT>)    asb.createWriter("SystemStatus",    SystemStatusMT.class);
         subsystemWriter = (MessageWriter<SubsystemStatusMT>) asb.createWriter("SubsystemStatus", SubsystemStatusMT.class);
         serviceWriter   = (MessageWriter<ServiceStatusMT>)   asb.createWriter("ServiceStatus",   ServiceStatusMT.class);
+        capabilityWriter = (MessageWriter<GhostDetectorCapabilityMT>) asb.createWriter("GhostDetectorCapability", GhostDetectorCapabilityMT.class);
+        capabilityStatusWriter = (MessageWriter<GhostDetectorCapabilityStatusMT>) asb.createWriter("GhostDetectorCapabilityStatus", GhostDetectorCapabilityStatusMT.class);
+        
+        capabilityId = new CapabilityID_Type();
+        capabilityId.setUUID(asb.generateUUID());      // the Monitor uses this same call
+        capabilityId.setDescriptiveLabel("Phil PKE Meter");
     }
 
     // ---- IDs: the same UUIDs in every message, each with a DescriptiveLabel ----
@@ -78,6 +87,31 @@ public class PhilGhostDetector {
         return s;
     }
 
+    private void sendCapability() {
+        try {
+            GhostDetectorCapabilityType c = new GhostDetectorCapabilityType();
+            c.setCapabilityID(capabilityId);
+            c.setCapabilityType(GhostDetectorCapabilityEnum.PSYCHOKINETIC_ENERGY_METER);
+            c.getAcceptedInterface().add(CapabilityControlInterfacesEnum.CAPABILITY_COMMAND); // value from step 6/7
+
+            GhostDetectorCapabilityOptionsType opts = new GhostDetectorCapabilityOptionsType();
+            opts.setInterruptOtherActivities(false);
+            c.setCapabilityOptions(opts);
+
+            GhostDetectorCapabilityMDT data = new GhostDetectorCapabilityMDT();
+            // if step 5 showed setters on CapabilityBaseType, fill them here
+            data.getCapability().add(c);
+
+            GhostDetectorCapabilityMT msg = new GhostDetectorCapabilityMT();
+            msg.setMessageHeader(header());
+            msg.setSecurityInformation(security());
+            msg.setMessageData(data);
+            capabilityWriter.write(msg);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     // ---- One tick: send all three messages ----
     private void sendAll() {
         // Catch everything: one uncaught exception would silently stop the timer
@@ -103,12 +137,26 @@ public class PhilGhostDetector {
             ServiceStatusMT svc = new ServiceStatusMT();
             svc.setMessageHeader(header());
             svc.setSecurityInformation(security());
+
             ServiceStatusMDT svcData = new ServiceStatusMDT();
             svcData.setServiceID(serviceId());
             svcData.setServiceState(ServiceStateEnum.NORMAL);
             svcData.setTimeUp(Duration.between(start, Instant.now()));
             svc.setMessageData(svcData);
             serviceWriter.write(svc);
+
+            CapabilityStatusType cs = new CapabilityStatusType();
+            cs.setCapabilityID(capabilityId);                         // must match the Capability's ID
+            cs.setAvailability(AvailabilityEnum.AVAILABLE); // enum class name from step 6
+
+            GhostDetectorCapabilityStatusMDT csData = new GhostDetectorCapabilityStatusMDT();
+            csData.getCapabilityStatus().add(cs);
+            GhostDetectorCapabilityStatusMT csMsg = new GhostDetectorCapabilityStatusMT();
+            csMsg.setMessageHeader(header());
+            csMsg.setSecurityInformation(security());
+            csMsg.setMessageData(csData);
+            capabilityStatusWriter.write(csMsg);
+
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -119,7 +167,8 @@ public class PhilGhostDetector {
 
         // Fixed-rate timer: holds 1000 ms better than Thread.sleep in a loop
         ScheduledExecutorService timer = Executors.newSingleThreadScheduledExecutor();
-        timer.scheduleAtFixedRate(gd::sendAll, 0, 1000, TimeUnit.MILLISECONDS);
+        timer.scheduleAtFixedRate(gd::sendCapability, 0, 10, TimeUnit.SECONDS);
+        timer.scheduleAtFixedRate(gd::sendAll, 200, 1000, TimeUnit.MILLISECONDS);
 
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             timer.shutdown();
